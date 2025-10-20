@@ -1,0 +1,166 @@
+<div class="agregar-container">
+  <div class="agregar-card">
+    <h2>{{ editando ? 'Editar Computador' : 'Agregar Nuevo Computador' }}</h2>
+
+    <div *ngIf="error" class="alert alert-error">
+      <strong>Error:</strong> {{ error }}
+    </div>
+
+    <div *ngIf="exito" class="alert alert-success">
+      <strong>Éxito:</strong> {{ exito }}
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario">
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre del Computador *</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="ej: Laptop Dell XPS 13"
+        />
+        <small *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+          El nombre es requerido y debe tener al menos 3 caracteres
+        </small>
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          placeholder="Descripción del computador"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <!-- Marca -->
+      <div class="form-group">
+        <label for="marca">Marca *</label>
+        <select formControlName="marca">
+          <option value="">Selecciona una marca</option>
+          <option value="Dell">Dell</option>
+          <option value="HP">HP</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="ASUS">ASUS</option>
+          <option value="Apple">Apple</option>
+          <option value="Acer">Acer</option>
+          <option value="MSI">MSI</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <small *ngIf="formulario.get('marca')?.invalid && formulario.get('marca')?.touched">
+          La marca es requerida
+        </small>
+      </div>
+
+      <!-- Modelo -->
+      <div class="form-group">
+        <label for="modelo">Modelo</label>
+        <input
+          id="modelo"
+          type="text"
+          formControlName="modelo"
+          placeholder="ej: XPS 13 Plus"
+        />
+      </div>
+
+      <!-- Precio -->
+      <div class="form-group">
+        <label for="precio">Precio ($) *</label>
+        <input
+          id="precio"
+          type="number"
+          formControlName="precio"
+          placeholder="0.00"
+          min="0"
+          step="0.01"
+        />
+        <small *ngIf="formulario.get('precio')?.invalid && formulario.get('precio')?.touched">
+          El precio es requerido y debe ser mayor a 0
+        </small>
+      </div>
+
+      <!-- Procesador -->
+      <div class="form-group">
+        <label for="procesador">Procesador</label>
+        <input
+          id="procesador"
+          type="text"
+          formControlName="procesador"
+          placeholder="ej: Intel Core i7-1360P"
+        />
+      </div>
+
+      <!-- RAM -->
+      <div class="form-group">
+        <label for="ram">RAM</label>
+        <input
+          id="ram"
+          type="text"
+          formControlName="ram"
+          placeholder="ej: 16GB DDR5"
+        />
+      </div>
+
+      <!-- Almacenamiento -->
+      <div class="form-group">
+        <label for="almacenamiento">Almacenamiento</label>
+        <input
+          id="almacenamiento"
+          type="text"
+          formControlName="almacenamiento"
+          placeholder="ej: 512GB SSD NVMe"
+        />
+      </div>
+
+      <!-- Pantalla -->
+      <div class="form-group">
+        <label for="pantalla">Pantalla</label>
+        <input
+          id="pantalla"
+          type="text"
+          formControlName="pantalla"
+          placeholder="ej: 13.4 QHD+ OLED"
+        />
+      </div>
+
+      <!-- Stock -->
+      <div class="form-group">
+        <label for="stock">Stock *</label>
+        <input
+          id="stock"
+          type="number"
+          formControlName="stock"
+          placeholder="0"
+          min="0"
+        />
+        <small *ngIf="formulario.get('stock')?.invalid && formulario.get('stock')?.touched">
+          El stock es requerido
+        </small>
+      </div>
+
+      <!-- URL de Imagen -->
+      <div class="form-group">
+        <label for="imagen_url">URL de Imagen</label>
+        <input
+          id="imagen_url"
+          type="url"
+          formControlName="imagen_url"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        />
+      </div>
+
+      <!-- Botones -->
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid || cargando">
+          {{ cargando ? 'Guardando...' : (editando ? 'Actualizar' : 'Agregar Computador') }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()" [disabled]="cargando">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

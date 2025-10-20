@@ -1,0 +1,14 @@
+<div class="app-container">
+  <nav class="navbar" *ngIf="estaAutenticado()">
+    <div class="navbar-brand">
+      <h1>💻 ComputerShop</h1>
+    </div>
+    <div class="navbar-menu">
+      <span *ngIf="usuarioActual" class="usuario-info">
+        Bienvenido, {{ usuarioActual.nombre }}
+      </span>
+      <button class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </nav>
+  <router-outlet></router-outlet>
+</div>

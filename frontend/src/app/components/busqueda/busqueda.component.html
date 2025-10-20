@@ -1,0 +1,51 @@
+<div class="busqueda-container">
+  <form [formGroup]="formulario" (ngSubmit)="aplicarFiltros()">
+    <div class="form-row">
+      <input
+        type="text"
+        formControlName="termino"
+        placeholder="Buscar computador..."
+        class="input-busqueda"
+      />
+      <button type="submit" class="btn-buscar">🔍 Buscar</button>
+    </div>
+
+    <div class="filtros">
+      <div class="filtro-grupo">
+        <label>Marca:</label>
+        <select formControlName="marca">
+          <option value="">Todas</option>
+          <option value="Dell">Dell</option>
+          <option value="HP">HP</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="ASUS">ASUS</option>
+          <option value="Apple">Apple</option>
+        </select>
+      </div>
+
+      <div class="filtro-grupo">
+        <label>Precio Mínimo:</label>
+        <input
+          type="number"
+          formControlName="precioMin"
+          placeholder="0"
+          min="0"
+        />
+      </div>
+
+      <div class="filtro-grupo">
+        <label>Precio Máximo:</label>
+        <input
+          type="number"
+          formControlName="precioMax"
+          placeholder="5000"
+          min="0"
+        />
+      </div>
+
+      <button type="button" (click)="limpiarFiltros()" class="btn-limpiar">
+        Limpiar Filtros
+      </button>
+    </div>
+  </form>
+</div>

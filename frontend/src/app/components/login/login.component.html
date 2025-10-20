@@ -1,0 +1,65 @@
+<div class="container-login">
+  <div class="login-card">
+    <div class="logo-section">
+      <h1>💻 ComputerShop</h1>
+      <p>Tu tienda de computadores de confianza</p>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario-login">
+      <h2>Iniciar Sesión</h2>
+
+      <!-- Mensaje de error -->
+      <div *ngIf="error" class="alert alert-error">
+        <strong>Error:</strong> {{ error }}
+      </div>
+
+      <!-- Campo Email -->
+      <div class="form-group">
+        <label for="email">Correo Electrónico</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.is-invalid]="
+            formulario.get('email')?.invalid && formulario.get('email')?.touched
+          "
+        />
+        <small *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+          Ingresa un email válido
+        </small>
+      </div>
+
+      <!-- Campo Contraseña -->
+      <div class="form-group">
+        <label for="contraseña">Contraseña</label>
+        <input
+          id="contraseña"
+          type="password"
+          formControlName="contraseña"
+          placeholder="Mínimo 6 caracteres"
+          [class.is-invalid]="
+            formulario.get('contraseña')?.invalid && formulario.get('contraseña')?.touched
+          "
+        />
+        <small *ngIf="formulario.get('contraseña')?.invalid && formulario.get('contraseña')?.touched">
+          La contraseña debe tener mínimo 6 caracteres
+        </small>
+      </div>
+
+      <!-- Botón Enviar -->
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="formulario.invalid || cargando"
+      >
+        {{ cargando ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <!-- Enlace a Registro -->
+    <div class="enlace-registro">
+      <p>¿No tienes cuenta? <a href="javascript:void(0)" (click)="irARegistro()">Regístrate aquí</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>Tienda de Computadores</h2>
+    <p>Selecciona los computadores que deseas comprar</p>
+  </div>
+
+  <div class="dashboard-container">
+  <div class="dashboard-header">
+    <div class="header-title">
+      <h2>Tienda de Computadores</h2>
+      <p>Selecciona los computadores que deseas comprar</p>
+    </div>
+    <button class="btn-agregar-computador" (click)="irAAgregarComputador()">
+      ➕ Agregar Computador
+    </button>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Sección de Búsqueda -->
+    <app-busqueda (filtrosAplicados)="aplicarFiltros($event)"></app-busqueda>
+
+    <!-- Sección de Computadores -->
+    <div class="productos-section">
+      <h3>Productos Disponibles</h3>
+
+      <div *ngIf="cargando" class="loading">
+        <p>Cargando productos...</p>
+      </div>
+
+      <div *ngIf="!cargando && computadores.length === 0" class="sin-productos">
+        <p>No hay computadores disponibles en este momento.</p>
+      </div>
+
+      <div class="productos-grid">
+        <div *ngFor="let computador of computadores" class="producto-card">
+          <div class="producto-imagen">
+            <img
+              [src]="computador.imagen_url || 'assets/computador-default.png'"
+              [alt]="computador.nombre"
+            />
+          </div>
+
+          <div class="producto-info">
+            <h4>{{ computador.nombre }}</h4>
+            <p class="marca">{{ computador.marca }} - {{ computador.modelo }}</p>
+
+            <div class="especificaciones">
+              <div class="spec">
+                <strong>Procesador:</strong> {{ computador.procesador }}
+              </div>
+              <div class="spec">
+                <strong>RAM:</strong> {{ computador.ram }}
+              </div>
+              <div class="spec">
+                <strong>Almacenamiento:</strong> {{ computador.almacenamiento }}
+              </div>
+              <div class="spec">
+                <strong>Pantalla:</strong> {{ computador.pantalla }}
+              </div>
+            </div>
+
+            <div class="producto-footer">
+              <div class="precio">
+                <strong>${{ computador.precio | number: '1.2-2' }}</strong>
+              </div>
+              <div class="stock" [class.sin-stock]="computador.stock === 0">
+                Stock: {{ computador.stock }}
+              </div>
+            </div>
+
+            <button
+              class="btn-agregar"
+              (click)="agregarAlCarrito(computador)"
+              [disabled]="computador.stock === 0"
+            >
+              {{ computador.stock > 0 ? 'Agregar al Carrito' : 'Sin Stock' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de Carrito -->
+    <aside class="carrito-section">
+      <h3>Mi Carrito</h3>
+
+      <div *ngIf="carrito.length === 0" class="carrito-vacio">
+        <p>Tu carrito está vacío</p>
+      </div>
+
+      <div *ngIf="carrito.length > 0" class="carrito-items">
+        <div *ngFor="let item of carrito; let i = index" class="carrito-item">
+          <span>{{ item.nombre }}</span>
+          <span class="precio">${{ item.precio | number: '1.2-2' }}</span>
+          <button class="btn-eliminar" (click)="carrito.splice(i, 1)">✕</button>
+        </div>
+
+        <div class="carrito-total">
+          <strong>Total: ${{ obtenerTotalCarrito() | number: '1.2-2' }}</strong>
+        </div>
+
+        <button class="btn-checkout">Proceder al Pago</button>
+      </div>
+    </aside>
+  </div>
+</div>
